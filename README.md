@@ -7,6 +7,7 @@
 Ask questions through Groq, use speech input and output, open common websites, and request a one-frame camera scan to count people and common objects.
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Quality checks](https://github.com/Ashish6001/ShadowAI/actions/workflows/quality.yml/badge.svg?branch=master)
 ![UI](https://img.shields.io/badge/UI-Tkinter-7C5CFF)
 ![Vision](https://img.shields.io/badge/Vision-YOLOv8-00A98F)
 
@@ -23,25 +24,35 @@ Ask questions through Groq, use speech input and output, open common websites, a
 ## Requirements
 
 - Windows 10/11
-- Python 3.12 (recommended for the existing .venv312 environment)
+- Python 3.12
 - Webcam for camera scans; microphone/speakers for voice features
 - Internet access for Groq chat and Google speech recognition
 - A [Groq API key](https://console.groq.com/keys) for AI chat
 
 ## Setup in PowerShell
 
-Open PowerShell in C:\Projects\ShadowAI:
+Clone the repository, then run these commands in PowerShell:
 
 ~~~powershell
-.\.venv312\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-notepad .env
-.\.venv312\Scripts\python.exe main.py
+git clone https://github.com/Ashish6001/ShadowAI.git
+cd ShadowAI
 ~~~
 
-Paste your Groq key into the GROQ_API_KEY value in .env, save the file, and keep it private. ShadowAI loads this local file every time it starts. The .env file is ignored by Git; never commit or share it.
+Create an isolated environment and install the packages:
 
-In PyCharm, open C:\Projects\ShadowAI and select C:\Projects\ShadowAI\.venv312\Scripts\python.exe as the project interpreter. Install packages in that interpreter.
+~~~powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env
+python main.py
+~~~
+
+Add your Groq key to the GROQ_API_KEY value in .env, save the file, and keep it private. ShadowAI loads this local file each time it starts. The .env file is ignored by Git; never commit or share it.
+
+In PyCharm, open the repository folder and select .venv\Scripts\python.exe as the project interpreter.
 
 ## Camera scan
 
@@ -76,9 +87,9 @@ Python dependencies are listed in requirements.txt. Ultralytics and its YOLO mod
 
 ## Troubleshooting
 
-- **No module named ...:** install requirements with the .venv312 Python command above.
+- **No module named ...:** activate the .venv environment and install requirements with the commands above.
 - **Camera unavailable:** close other camera apps and check Windows camera privacy permissions.
-- **No AI response:** confirm GROQ_API_KEY is set in the same PowerShell session and the machine is online.
+- **No AI response:** confirm GROQ_API_KEY is filled in within .env and the machine is online.
 - **Speech recognition error:** check microphone selection and internet connectivity; Google recognition is online.
 - **First camera scan is slow:** YOLO weights are being downloaded and loaded.
 

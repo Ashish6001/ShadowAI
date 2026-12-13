@@ -1,7 +1,6 @@
 """Tkinter interface and event handling for ShadowAI."""
 import queue
 import threading
-import tkinter as tk
 from tkinter import scrolledtext, ttk
 
 from .assistant import Assistant
