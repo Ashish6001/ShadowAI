@@ -13,6 +13,12 @@ Ask questions through Groq, use speech input and output, open common websites, a
 
 </div>
 
+## Preview
+
+![ShadowAI desktop app showing a sample chat and camera count](docs/images/shadowai-preview.png)
+
+*The “What can you do?” reply is AI-generated and may mention actions that are not implemented. See the Features section for the commands ShadowAI currently supports.*
+
 ## Features
 
 - **AI chat:** Groq hosted language model responses.
