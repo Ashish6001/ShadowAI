@@ -36,10 +36,30 @@ def inspect_camera():
             f"{sys.executable}. Details: {exc}"
         ) from exc
     counts = Counter(result.names[int(box.cls[0])] for box in result.boxes)
-    people, total = counts.get("person", 0), sum(counts.values())
-    if not total:
+    people = counts.get("person", 0)
+    other_objects = counts.copy()
+    other_objects.pop("person", None)
+    object_total = sum(other_objects.values())
+
+    if not people and not object_total:
         return "I couldn't confidently identify any people or common objects in this frame."
-    summary = ", ".join(f"{n} {name}{'' if n == 1 else 's'}" for name, n in sorted(counts.items()))
-    return (f"I detected about {people} {'person' if people == 1 else 'people'} and "
-            f"{total} object{'s' if total != 1 else ''}: {summary}. "
-            "This is an estimate; small, hidden, or unfamiliar items may be missed.")
+
+    if object_total:
+        summary = ", ".join(
+            f"{name}: {count}" for name, count in sorted(other_objects.items())
+        )
+        object_label = "other common object" if object_total == 1 else "other common objects"
+        if people:
+            detected = (
+                f"I detected about {people} {'person' if people == 1 else 'people'} "
+                f"and {object_total} {object_label} ({summary})."
+            )
+        else:
+            detected = f"I detected {object_total} common objects ({summary})."
+    else:
+        detected = (
+            f"I detected about {people} {'person' if people == 1 else 'people'}; "
+            "no other common objects were confidently identified."
+        )
+
+    return detected + " Counts are estimates; small, hidden, or unfamiliar items may be missed."
